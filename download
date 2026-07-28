@@ -1,0 +1,75 @@
+import Head from "next/head";
+import { useState } from "react";
+import Header from "../components/Header";
+import ProductCard from "../components/ProductCard";
+import CartDrawer from "../components/CartDrawer";
+import products from "../lib/products";
+
+export default function Home() {
+  const [cartOpen, setCartOpen] = useState(false);
+
+  return (
+    <>
+      <Head>
+        <title>Districto Flow</title>
+        <meta
+          name="description"
+          content="Districto Flow — apparel built for movement."
+        />
+      </Head>
+
+      <Header onOpenCart={() => setCartOpen(true)} />
+
+      <section className="hero">
+        <svg
+          className="flow-line"
+          viewBox="0 0 1180 520"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M -50 60 C 300 60, 260 260, 620 240 S 1050 420, 1250 460" />
+        </svg>
+        <div className="container">
+          <span className="hero-eyebrow">New season</span>
+          <h1>
+            Clothing built
+            <br />
+            for the in-between.
+          </h1>
+          <p>
+            Districto Flow makes apparel for the movement between places —
+            structured enough for the day, loose enough to keep moving.
+          </p>
+          <a href="#catalog" className="hero-cta">
+            Shop the collection →
+          </a>
+        </div>
+      </section>
+
+      <hr className="section-divider" />
+
+      <section className="catalog" id="catalog">
+        <div className="container">
+          <div className="catalog-heading">
+            <h2>Full collection</h2>
+            <span className="count">{products.length} items</span>
+          </div>
+          <div className="product-grid">
+            {products.map((product) => (
+              <ProductCard product={product} key={product.id} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="container" style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+          <span>Districto Flow</span>
+          <span>© {new Date().getFullYear()}</span>
+        </div>
+      </footer>
+
+      {cartOpen && <CartDrawer onClose={() => setCartOpen(false)} />}
+    </>
+  );
+}
